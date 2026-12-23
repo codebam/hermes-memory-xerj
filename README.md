@@ -43,3 +43,10 @@ Install into Hermes's Python environment and activate:
 ```bash
 hermes config set memory.provider xerj
 ```
+
+## Disclosure
+
+- **Network calls:** Each non-trivial user prompt (as a recall query), built-in memory tool write (`add`/`replace` on primary sessions), and explicit `xerj_memory_*` tool call is sent over HTTP(S) to the configured XERJ server at `XERJ_URL` (default `http://127.0.0.1:9210`).
+- **Credentials:** If `XERJ_API_KEY` is set, it is read through `agent.secret_scope.get_secret` and sent as an `Authorization: Bearer` header only to `XERJ_URL`.
+- **Background work:** Uses a daemon thread per turn for non-blocking prefetch; no persistent background daemon or self-updater is installed.
+- **Dependencies:** Python standard library only; no third-party packages.

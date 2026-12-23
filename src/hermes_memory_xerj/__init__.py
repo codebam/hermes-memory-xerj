@@ -34,6 +34,12 @@ from agent.memory_provider import (
     spawn_context_thread,
 )
 
+try:
+    from agent.secret_scope import get_secret as _get_secret
+except Exception:  # pragma: no cover - standalone test stubs without secret_scope
+    def _get_secret(name: str, default: Optional[str] = None) -> Optional[str]:
+        return os.environ.get(name, default)
+
 logger = logging.getLogger(__name__)
 
 DEFAULT_URL = "http://127.0.0.1:9210"
@@ -158,7 +164,7 @@ class XerjMemoryProvider(MemoryProvider):
         self._hybrid: bool = _parse_bool(os.environ.get("XERJ_MEMORY_HYBRID"), True)
         self._limit: int = _parse_int(os.environ.get("XERJ_MEMORY_LIMIT"), DEFAULT_LIMIT)
         self._timeout: float = _parse_float(os.environ.get("XERJ_MEMORY_TIMEOUT"), DEFAULT_TIMEOUT)
-        self._api_key: str = os.environ.get("XERJ_API_KEY", "").strip()
+        self._api_key: str = (_get_secret("XERJ_API_KEY", "") or "").strip()
         self._client: Optional[_XerjClient] = None
 
         self._lock = threading.Lock()
