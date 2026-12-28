@@ -1,9 +1,9 @@
 name: xerj
-version: "0.1.0"
-description: "XERJ agent-memory provider plugin for Hermes Agent (hybrid recall, store, forget via /_memory/{namespace})."
+version: "0.1.1"
+description: "XERJ agent-memory provider plugin for Hermes Agent (profile-isolated hybrid recall, store, forget via /_memory/{namespace})."
 author: Sean Behan (codebam)
 kind: memory_provider
-requires_hermes: ">=0.19"
+requires_hermes: ">=0.21.6"
 provides_tools:
   - xerj_memory_search
   - xerj_memory_store
@@ -11,6 +11,4 @@ provides_tools:
 provides_hooks: []
 provides_middleware: []
 requires_env:
-  - XERJ_URL
-  - XERJ_MEMORY_NAMESPACE
   - XERJ_API_KEY
